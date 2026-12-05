@@ -1,6 +1,7 @@
 # ignore our input text and testdata
 input.txt
 testdata.json
+answers.json
 
 # python .gitignore from https://github.com/github/gitignore/blob/main/Python.gitignore
 # Byte-compiled / optimized / DLL files

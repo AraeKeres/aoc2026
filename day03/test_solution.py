@@ -3,27 +3,39 @@ import unittest
 from pathlib import Path
 from solution import INPUT, Solution
 
-DATA = Path(__file__).parent / "testdata.json"
+TESTDATA = Path(__file__).parent / "testdata.json"
+ANSWERS = Path(__file__).parent / "answers.json"
 
-
-@unittest.skipUnless(
-    DATA.exists() and INPUT.exists(),
-    "testdata.json or input.txt missing (see README: Test Data)",
+needs_data = unittest.skipUnless(
+    TESTDATA.exists(), "testdata.json missing (see README: Test Data)"
 )
-class TestSolution(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.data = json.loads(DATA.read_text())
 
+needs_input = unittest.skipUnless(
+    INPUT.exists() and ANSWERS.exists,
+    "input.txt missing or answers.json missing (see README: Input)",
+)
+
+
+def load_testdata() -> dict:
+    return json.loads(TESTDATA.read_text())
+
+
+def load_answers() -> dict:
+    return json.loads(ANSWERS.read_text())
+
+
+class TestSolution(unittest.TestCase):
+    @needs_data
     def test_part_one_examples(self) -> None:
-        for i, example in enumerate(self.data["examples"]):
+        for i, example in enumerate(load_testdata()["examples"]):
             with self.subTest(example=i):
                 grid = [list(row) for row in example["grid"]]
                 self.assertEqual(Solution(grid).part_one(), example["part_one"])
 
+    @needs_input
     def test_part_one_real_input(self) -> None:
         self.assertEqual(
-            Solution.from_file(INPUT).part_one(), self.data["part_one_answer"]
+            Solution.from_file(INPUT).part_one(), load_answers()["part_one_answer"]
         )
 
 

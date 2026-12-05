@@ -1,7 +1,0 @@
-{
-  "examples": [
-    {"grid": ["#.#", "...", "#.#"], "part_one": 0}
-  ],
-  "part_one_answer": 0,
-  "part_two_answer": 0
-}

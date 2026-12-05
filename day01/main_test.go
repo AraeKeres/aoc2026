@@ -36,6 +36,22 @@ func loadTestData(t *testing.T) testData {
 	return data
 }
 
+func loadAnswerData(t *testing.T) testData {
+	t.Helper()
+	raw, err := os.ReadFile("answers.json")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("answers.json missing")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	var data testData
+	if err := json.Unmarshal(raw, &data); err != nil {
+		t.Fatal(err)
+	}
+	return data
+}
+
 func TestExamples(t *testing.T) {
 	data := loadTestData(t)
 	for i, ex := range data.Examples {
@@ -55,7 +71,7 @@ func TestExamples(t *testing.T) {
 }
 
 func TestRealInput(t *testing.T) {
-	data := loadTestData(t)
+	answers := loadAnswerData(t)
 	nums, err := parseInputFile("input.txt")
 	if errors.Is(err, fs.ErrNotExist) {
 		t.Skip("input.txt missing")
@@ -65,10 +81,10 @@ func TestRealInput(t *testing.T) {
 	}
 	entries := sortedCounts(nums)
 
-	if got := partOne(entries); got != data.PartOneAnswer {
-		t.Errorf("part one: got %d; want %d", got, data.PartOneAnswer)
+	if got := partOne(entries); got != answers.PartOneAnswer {
+		t.Errorf("part one: got %d; want %d", got, answers.PartOneAnswer)
 	}
-	if got := partTwo(entries); got != data.PartTwoAnswer {
-		t.Errorf("part two: got %d; want %d", got, data.PartTwoAnswer)
+	if got := partTwo(entries); got != answers.PartTwoAnswer {
+		t.Errorf("part two: got %d; want %d", got, answers.PartTwoAnswer)
 	}
 }
