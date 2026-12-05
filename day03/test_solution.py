@@ -6,6 +6,10 @@ from solution import INPUT, Solution
 DATA = Path(__file__).parent / "testdata.json"
 
 
+@unittest.skipUnless(
+    DATA.exists() and INPUT.exists(),
+    "testdata.json or input.txt missing (see README: Test Data)",
+)
 class TestSolution(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

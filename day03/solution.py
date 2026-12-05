@@ -12,18 +12,11 @@ class Solution:
     def from_file(cls, path: Path) -> "Solution":
         return cls([list(row) for row in path.read_text().strip().splitlines()])
 
-    def _check_square(
-        self, r: int, c: int, visited: set
-    ) -> tuple[int, set[tuple[int, int]]]:
+    def _check_square(self, r: int, c: int) -> int:
         num_squares = 0
-        square_found = False
         for i in range(1, self.size):
             if r + i >= self.size or c + i >= self.size:
                 continue
-
-            if (r, c) in visited:
-                continue
-
             if not self.grid[r][c + i] == "#":
                 continue
             if not self.grid[r + i][c] == "#":
@@ -31,28 +24,15 @@ class Solution:
             if not self.grid[r + i][c + i] == "#":
                 continue
             num_squares += 1
-            square_found = True
-
-        if square_found:
-            visited.update(
-                [
-                    (r, c),
-                ]
-            )
-        return num_squares, visited
+        return num_squares
 
     def part_one(self) -> int:
         total_squares = 0
-        visited = set()
         for r in range(self.size):
             for c in range(self.size):
-                if (r, c) in visited:
-                    continue
-
                 if self.grid[r][c] == "#":
-                    square_count, newly_visited = self._check_square(r, c, visited)
+                    square_count = self._check_square(r, c)
                     total_squares += square_count
-                    visited = visited | newly_visited
         return total_squares
 
     def part_two(self) -> None:
