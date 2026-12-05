@@ -1,0 +1,1 @@
+Day one didn't pose too much of a challenge. I found the Go solution easier to write despite being less comfortable with Go as I had never used the Counter module in python before. Unfortunately, I can't recall why because I am writing this README late, but I struggled to sort a dictionary after populating it with counts. I ended up finding the Counter module simpler.
