@@ -2,4 +2,4 @@ This was by far the hardest and most time consuming challenge yet. The main chal
 
 I tried to solve that by tracking which nodes we visisted. It was a long rabbit hole that ended up being entirely unneccesary.
 
-[Day 3, Part 1 solution before putting it through Claude](https://github.com/AraeKeres/aoc2026/blob/7ba6bc18909e0530b5b54a786f7f349cbc6a2b3a/day03/solution.py)
+[Day 3, Part 1 solution before putting it through Claude](https://github.com/AraeKeres/aoc2026/blob/14d23c0c8d7c06c682963545b37926318d86f268/day03/solution.py)
