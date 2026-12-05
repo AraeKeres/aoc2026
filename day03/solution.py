@@ -14,12 +14,13 @@ class Solution:
 
     def _check_square(self, r: int, c: int, visited: set) -> tuple[int, set[tuple[int, int]]]:
         num_squares = 0
+        square_found = False
         for i in range(1, self.size):
             if r + i >= self.size or c + i >= self.size:
                 continue
 
             if (r, c) in visited:
-                return 0, visited
+                continue
             
             if not self.grid[r][c + i] == "#":
                 continue
@@ -28,11 +29,11 @@ class Solution:
             if not self.grid[r + i][c + i] == "#":
                 continue
             num_squares += 1
+            square_found = True
+
+        if square_found:
             visited.update([
                 (r, c),
-                (r, (c + i) % self.size),
-                ((r + i) % self.size, c),
-                ((r + i) % self.size , (c + i) % self.size),
             ])
         return num_squares, visited
 
@@ -49,7 +50,6 @@ class Solution:
                     square_count, newly_visited = self._check_square(r, c, visited)
                     total_squares += square_count
                     visited = visited | newly_visited
-                    #print(visited)
         return total_squares
 
     def part_two(self) -> None:
