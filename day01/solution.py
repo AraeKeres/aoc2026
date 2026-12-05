@@ -1,7 +1,7 @@
 from pathlib import Path
 from collections import Counter
 
-INPUT = Path(__file__).parent / "input.txt"
+INPUT = Path(__file__).parent / "testdata/input.txt"
 
 
 class Solution:

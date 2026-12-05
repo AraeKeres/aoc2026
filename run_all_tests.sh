@@ -3,7 +3,7 @@ status=0
 for d in day*/; do
     if [ -f "${d}test_solution.py" ]; then
         echo "== ${d} =="
-        python3 -m unittest discover -s "$d" || status=1
+        python3 -m unittest discover -s "$d" -v || status=1
         echo
     fi
 done

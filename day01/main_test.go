@@ -3,10 +3,39 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
+	"sync/atomic"
 	"testing"
 )
+
+var ran, skipped atomic.Int32
+
+// track records at the end of the test whether it ran or was skipped.
+// Call it first in every test.
+func track(t *testing.T) {
+	t.Helper()
+	t.Cleanup(func() {
+		if t.Skipped() {
+			skipped.Add(1)
+		} else {
+			ran.Add(1)
+		}
+	})
+}
+
+func TestMain(m *testing.M) {
+	code := m.Run()
+	if code == 0 && ran.Load() == 0 && skipped.Load() > 0 {
+		fmt.Fprintln(os.Stderr,
+			"WARNING: every test was skipped. Add input.txt, examples.json and answers.json (see README).")
+		if os.Getenv("STRICT_TESTS") != "" {
+			code = 1
+		}
+	}
+	os.Exit(code)
+}
 
 type example struct {
 	Values  []string `json:"values"`
@@ -20,11 +49,11 @@ type testData struct {
 	PartTwoAnswer int       `json:"part_two_answer"`
 }
 
-func loadTestData(t *testing.T) testData {
+func loadExampleData(t *testing.T) testData {
 	t.Helper()
-	raw, err := os.ReadFile("testdata.json")
+	raw, err := os.ReadFile("testdata/examples.json")
 	if errors.Is(err, fs.ErrNotExist) {
-		t.Skip("testdata.json missing")
+		t.Skip("examples.json missing")
 	}
 	if err != nil {
 		t.Fatal(err)
@@ -38,7 +67,7 @@ func loadTestData(t *testing.T) testData {
 
 func loadAnswerData(t *testing.T) testData {
 	t.Helper()
-	raw, err := os.ReadFile("answers.json")
+	raw, err := os.ReadFile("testdata/answers.json")
 	if errors.Is(err, fs.ErrNotExist) {
 		t.Skip("answers.json missing")
 	}
@@ -52,8 +81,21 @@ func loadAnswerData(t *testing.T) testData {
 	return data
 }
 
+func loadInput(t *testing.T) []int {
+	t.Helper()
+	input, err := parseInputFile("testdata/input.txt")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("input.txt missing")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	return input
+}
+
 func TestExamples(t *testing.T) {
-	data := loadTestData(t)
+	track(t)
+	data := loadExampleData(t)
 	for i, ex := range data.Examples {
 		nums, err := parseNums(ex.Values)
 		if err != nil {
@@ -71,15 +113,10 @@ func TestExamples(t *testing.T) {
 }
 
 func TestRealInput(t *testing.T) {
+	track(t)
+	input := loadInput(t)
 	answers := loadAnswerData(t)
-	nums, err := parseInputFile("input.txt")
-	if errors.Is(err, fs.ErrNotExist) {
-		t.Skip("input.txt missing")
-	}
-	if err != nil {
-		t.Fatal(err)
-	}
-	entries := sortedCounts(nums)
+	entries := sortedCounts(input)
 
 	if got := partOne(entries); got != answers.PartOneAnswer {
 		t.Errorf("part one: got %d; want %d", got, answers.PartOneAnswer)

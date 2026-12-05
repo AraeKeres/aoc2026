@@ -3,10 +3,10 @@ My solutions to the 2026 Advent of Code. All solutions were completed first with
 Advent of Code asks users not to redistribute puzzle text or inputs. As such, actual inputs and test cases derived from puzzle text are stored in files not tracked by git.
 
 ## Input
-All solutions expect the input to be in a file named `input.txt` in the same folder as `solution.py` and `solution.go`. Tests additionally expect `answers.json`. `answers.json.template` have been provided to show the structure of `answers.json`.
+All solutions expect the input to be in a file named `input.txt` in the `testdata` folder of the day. Tests additionally expect `answers.json`. `answers-template.json` has been provided to show the structure of `answers.json`.
 
-## Test Data
-All solutions expect test data to be in a file named `testdata.json` in the same folder as `test_solution.py` and `main_test.go`. Templates have been provided named `testdata.json.template` to show the structure of test data for reference if you want to transcribe test cases from the puzzle text. Tests are skipped when `testdata.json` is missing.
+## Examples
+All solutions expect examples to be in a file named `examples.json` in the `testdata` folder. Templates have been provided named `example-template.json` to show the structure of `example.json` for reference if you want to transcribe test cases from the puzzle text. Example tests are skipped when `examples.json` is missing.
 
 ```sh
 cp testdata.json.template testdata.json

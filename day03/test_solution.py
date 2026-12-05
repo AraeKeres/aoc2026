@@ -3,11 +3,11 @@ import unittest
 from pathlib import Path
 from solution import INPUT, Solution
 
-TESTDATA = Path(__file__).parent / "testdata.json"
-ANSWERS = Path(__file__).parent / "answers.json"
+EXAMPLES = Path(__file__).parent / "testdata/examples.json"
+ANSWERS = Path(__file__).parent / "testdata/answers.json"
 
 needs_data = unittest.skipUnless(
-    TESTDATA.exists(), "testdata.json missing (see README: Test Data)"
+    EXAMPLES.exists(), "testdata.json missing (see README: Examples)"
 )
 
 needs_input = unittest.skipUnless(
@@ -17,7 +17,7 @@ needs_input = unittest.skipUnless(
 
 
 def load_testdata() -> dict:
-    return json.loads(TESTDATA.read_text())
+    return json.loads(EXAMPLES.read_text())
 
 
 def load_answers() -> dict:
