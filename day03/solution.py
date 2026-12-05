@@ -4,12 +4,12 @@ INPUT = Path(__file__).parent / "input.txt"
 
 
 class Solution:
-    def __init__(self) -> None:
-        pass
+    def __init__(self, grid: list[str]) -> None:
+        self.grid = grid
 
-    #@classmethod
-    #def from_file(cls, path: Path) -> "Solution":
-    #    return cls(path.read_text())
+    @classmethod
+    def from_file(cls, path: Path) -> "Solution":
+        return cls(path.read_text().strip().splitlines())
 
     def part_one(self) -> None:
         pass
