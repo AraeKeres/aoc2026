@@ -17,5 +17,11 @@ class TestSolution(unittest.TestCase):
                 grid = [list(row) for row in example["grid"]]
                 self.assertEqual(Solution(grid).part_one(), example["part_one"])
 
+    def test_part_one_real_input(self) -> None:
+        self.assertEqual(
+            Solution.from_file(INPUT).part_one(), self.data["part_one_answer"]
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

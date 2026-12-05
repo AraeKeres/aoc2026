@@ -1,0 +1,3 @@
+This was by far the hardest and most time consuming challenge yet. The main challenge I faced was mostly of my own making. I immedaitely jumped to trying to account for edge cases and got attached to the idea of using modulus math to wrap around the square at the edges. I was very attached to this idea for far too long before I realized the problem statement did not include wrap-arounds.
+
+In the middle of learning that lesson, I realized we were going to need to track which nodes we visited. I intially implemented it to add all nodes of the square to our visited list. After fixing the modulus logic bug, this bug took me the next longest time to figure out mainly by tracing execution for the last couple of examples in the problem statement.
